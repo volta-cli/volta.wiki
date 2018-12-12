@@ -1,5 +1,15 @@
 This is Dave's manual process for now. This should all be automated.
 
+# Release notes
+
+Update ./RELEASES.md with a new entry. Add a bullet item for every user-facing PR that has been merged since the last release.
+
+Update ./Cargo.toml to have the new version in the `version` field.
+
+Commit this change with a commit message "v$version" where $version is the new version.
+
+Push and make sure CI passes.
+
 # Linux
 
 On linux host:
