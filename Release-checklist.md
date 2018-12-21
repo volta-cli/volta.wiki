@@ -47,6 +47,7 @@ mv dev/unix/install.sh ./install-$VERSION-macos.sh
 - check prerelease
 - upload the two shell scripts
 - click publish
+- update the `latest-version` in https://github.com/notion-cli/www to $VERSION (without the leading 'v')
 
 # Smoke test
 
