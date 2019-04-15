@@ -1,4 +1,4 @@
-# Notion: The Hassle-Free JavaScript Toolchain Manager
+**Notion:** The Hassle-Free JavaScript Toolchain Manager
 
 **https://notionjs.com**
 
