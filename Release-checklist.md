@@ -28,7 +28,7 @@ On laptop:
 ```
 mv ~/install.sh.gz ./
 gunzip install.sh.gz
-mv install.sh install-$VERSION-linux.sh
+mv install.sh notion-$VERSION-linux-openssl-$OPENSSLVERSION.sh
 ```
 
 # macOS
@@ -37,7 +37,7 @@ mv install.sh install-$VERSION-linux.sh
 git pull
 cargo build --release
 ./dev/unix/build.sh release
-mv dev/unix/install.sh ./install-$VERSION-macos.sh
+mv dev/unix/install.sh ./notion-$VERSION-macos.sh
 ```
 
 # Publish
