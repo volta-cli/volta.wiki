@@ -14,21 +14,46 @@ Push and make sure CI passes.
 
 On linux host:
 
+To compile against the various versions of OpenSSL, you will need to download, build from source, and install into a custom folder both a 1.0.x and a 1.1.x version of OpenSSL. You will also need access to a machine that has RHEL or CentOS installed to build against their specific, weird version of OpenSSL.
+
+To build RHEL Version:
 ```
 git pull
 cargo build --release
 ./dev/unix/build.sh release
 gzip -9 dev/unix/install.sh
 cd dev/unix
-scp install.sh.gz dherman-mn1.linkedin.biz:install.sh.gz
+scp install.sh.gz <LAPTOP>:install.rhel.sh.gz
+```
+
+To build OpenSSL 1.0.x version:
+```
+git pull
+OPENSSL_DIR=/path/to/1.0.x/install/ cargo build --release
+./dev/unix/build.sh release
+gzip -9 dev/unix/install.sh
+cd dev/unix
+scp install.sh.gz <LAPTOP>:install.1.0.sh.gz
+```
+
+To build OpenSSL 1.1.x version:
+```
+git pull
+OPENSSL_DIR=/path/to/1.1.x/install/ cargo build --release
+./dev/unix/build.sh release
+gzip -9 dev/unix/install.sh
+cd dev/unix
+scp install.sh.gz <LAPTOP>:install.1.1.sh.gz
 ```
 
 On laptop:
 
 ```
-mv ~/install.sh.gz ./
-gunzip install.sh.gz
-mv install.sh notion-$VERSION-linux-openssl-$OPENSSLVERSION.sh
+mv ~/install.*.sh.gz ./
+gunzip install.*.sh.gz
+mv install.rhel.sh notion-$VERSION-linux-openssl-rhel.sh
+mv install.1.0.sh notion-$VERSION-linux-openssl-1.0.sh
+mv install.1.1.sh notion-$VERSION-linux-openssl-1.1.sh
 ```
 
 # macOS
