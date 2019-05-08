@@ -14,7 +14,7 @@ Push and make sure CI passes.
 
 On linux host:
 
-To compile against the various versions of OpenSSL, you will need to download, build from source, and install into a custom folder both a 1.0.x and a 1.1.x version of OpenSSL. You will also need access to a machine that has RHEL or CentOS installed to build against their specific, weird version of OpenSSL.
+To compile against the various versions of OpenSSL, you will need to download, build from source, and install into a custom folder both a 1.0.1 and a 1.1.0 version of OpenSSL (we use the lower patch version so that we won't wind up depending on a feature that was added in a later update). You will also need access to a machine that has RHEL or CentOS installed to build against their specific, weird version of OpenSSL.
 
 To build RHEL Version:
 ```
@@ -26,20 +26,20 @@ cd dev/unix
 scp install.sh.gz <LAPTOP>:install.rhel.sh.gz
 ```
 
-To build OpenSSL 1.0.x version:
+To build OpenSSL 1.0.1 version:
 ```
 git pull
-OPENSSL_DIR=/path/to/1.0.x/install/ cargo build --release
+OPENSSL_DIR=/path/to/1.0.1/install/ cargo build --release
 ./dev/unix/build.sh release
 gzip -9 dev/unix/install.sh
 cd dev/unix
 scp install.sh.gz <LAPTOP>:install.1.0.sh.gz
 ```
 
-To build OpenSSL 1.1.x version:
+To build OpenSSL 1.1.0 version:
 ```
 git pull
-OPENSSL_DIR=/path/to/1.1.x/install/ cargo build --release
+OPENSSL_DIR=/path/to/1.1.0/install/ cargo build --release
 ./dev/unix/build.sh release
 gzip -9 dev/unix/install.sh
 cd dev/unix
