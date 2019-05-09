@@ -1,4 +1,4 @@
-**Notion:** The Hassle-Free JavaScript Toolchain Manager
+**Volta:** The JavaScript Launcher ⚡️
 
-**https://notionjs.com**
+**https://volta.sh**
 
