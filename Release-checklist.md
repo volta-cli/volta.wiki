@@ -51,9 +51,9 @@ On laptop:
 ```
 mv ~/install.*.sh.gz ./
 gunzip install.*.sh.gz
-mv install.rhel.sh notion-$VERSION-linux-openssl-rhel.sh
-mv install.1.0.sh notion-$VERSION-linux-openssl-1.0.sh
-mv install.1.1.sh notion-$VERSION-linux-openssl-1.1.sh
+mv install.rhel.sh volta-$VERSION-linux-openssl-rhel.sh
+mv install.1.0.sh volta-$VERSION-linux-openssl-1.0.sh
+mv install.1.1.sh volta-$VERSION-linux-openssl-1.1.sh
 ```
 
 # macOS
@@ -62,7 +62,7 @@ mv install.1.1.sh notion-$VERSION-linux-openssl-1.1.sh
 git pull
 cargo build --release
 ./dev/unix/build.sh release
-mv dev/unix/install.sh ./notion-$VERSION-macos.sh
+mv dev/unix/install.sh ./volta-$VERSION-macos.sh
 ```
 
 # Publish
@@ -72,10 +72,10 @@ mv dev/unix/install.sh ./notion-$VERSION-macos.sh
 - check prerelease
 - upload the two shell scripts
 - click publish
-- update the `latest-version` in https://github.com/notion-cli/www to $VERSION (without the leading 'v')
+- update the `latest-version` in https://github.com/volta-cli/www to $VERSION (without the leading 'v')
 
 # Smoke test
 
-- `curl -sSLf https://get.notionjs.com | bash`
+- `curl -sSLf https://get.volta.sh | bash`
 - open new terminal
-- `notion version` should report the new `$VERSION`
+- `volta version` should report the new `$VERSION`
