@@ -10,6 +10,14 @@ Commit this change with a commit message "v$version" where $version is the new v
 
 Push and make sure CI passes.
 
+# macOS
+
+```
+git pull
+./dev/unix/release.sh
+mv target/release/volta-$VERSION-macos.tar.gz ~/
+```
+
 # Linux
 
 On linux host:
@@ -19,50 +27,27 @@ To compile against the various versions of OpenSSL, you will need to download, b
 To build RHEL Version:
 ```
 git pull
-cargo build --release
-./dev/unix/build.sh release
-gzip -9 dev/unix/install.sh
-cd dev/unix
-scp install.sh.gz <LAPTOP>:install.rhel.sh.gz
+./dev/unix/release.sh
+cd target/release
+scp volta-$VERSION-linux-openssl-rhel.tar.gz <LAPTOP>:~
 ```
 
 To build OpenSSL 1.0.1 version:
 ```
 git pull
-OPENSSL_DIR=/path/to/1.0.1/install/ cargo build --release
-./dev/unix/build.sh release
-gzip -9 dev/unix/install.sh
-cd dev/unix
-scp install.sh.gz <LAPTOP>:install.1.0.sh.gz
+OPENSSL_DIR=/path/to/1.0.1/install/ ./dev/unix/release.sh
+cd target/release
+mv volta-$VERSION-linux-openssl-rhel.tar.gz volta-$VERSION-linux-openssl-1.0.tar.gz
+scp volta-$VERSION-linux-openssl-1.0.tar.gz <LAPTOP>:~
 ```
 
 To build OpenSSL 1.1.0 version:
 ```
 git pull
-OPENSSL_DIR=/path/to/1.1.0/install/ cargo build --release
-./dev/unix/build.sh release
-gzip -9 dev/unix/install.sh
-cd dev/unix
-scp install.sh.gz <LAPTOP>:install.1.1.sh.gz
-```
-
-On laptop:
-
-```
-mv ~/install.*.sh.gz ./
-gunzip install.*.sh.gz
-mv install.rhel.sh volta-$VERSION-linux-openssl-rhel.sh
-mv install.1.0.sh volta-$VERSION-linux-openssl-1.0.sh
-mv install.1.1.sh volta-$VERSION-linux-openssl-1.1.sh
-```
-
-# macOS
-
-```
-git pull
-cargo build --release
-./dev/unix/build.sh release
-mv dev/unix/install.sh ./volta-$VERSION-macos.sh
+OPENSSL_DIR=/path/to/1.1.0/install/ ./dev/unix/release.sh
+cd target/release
+mv volta-$VERSION-linux-openssl-rhel.tar.gz volta-$VERSION-linux-openssl-1.1.tar.gz
+scp volta-$VERSION-linux-openssl-1.1.tar.gz <LAPTOP>:~
 ```
 
 # Publish
