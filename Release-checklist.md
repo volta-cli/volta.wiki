@@ -50,12 +50,22 @@ mv volta-$VERSION-linux-openssl-rhel.tar.gz volta-$VERSION-linux-openssl-1.1.tar
 scp volta-$VERSION-linux-openssl-1.1.tar.gz <LAPTOP>:~
 ```
 
+# Windows
+
+Requires [cargo wix](https://github.com/volks73/cargo-wix) and [WiX Toolset](https://wixtoolset.org/). Installer will be created in `target\wix\` directory
+
+```
+git pull
+cargo build --release
+cargo wix --nocapture
+```
+
 # Publish
 
 - Draft a new release
 - name: "v$VERSION", tag_name: "v$VERSION"
 - check prerelease
-- upload the two shell scripts
+- upload the four tarballs and the windows installer
 - click publish
 - update the `latest-version` in https://github.com/volta-cli/www to $VERSION (without the leading 'v')
 
