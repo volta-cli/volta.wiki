@@ -6,6 +6,8 @@ Update ./RELEASES.md with a new entry. Add a bullet item for every user-facing P
 
 Update ./Cargo.toml to have the new version in the `version` field.
 
+Update ./dev/rpm/volta.spec to have the new version in the `Version:` preamble
+
 Commit this change with a commit message "v$version" where $version is the new version.
 
 Push and make sure CI passes.
@@ -23,6 +25,15 @@ mv target/release/volta-$VERSION-macos.tar.gz ~/
 On linux host:
 
 To compile against the various versions of OpenSSL, you will need to download, build from source, and install into a custom folder both a 1.0.1 and a 1.1.0 version of OpenSSL (we use the lower patch version so that we won't wind up depending on a feature that was added in a later update). You will also need access to a machine that has RHEL or CentOS installed to build against their specific, weird version of OpenSSL.
+
+To build RPM:
+Ensure that the branch you are working in is named "v$VERSION"
+```
+git pull
+./dev/rpm/build-rpm.sh $VERSION
+cd ~/rpmbuild/RPMS/x86_64
+scp volta-$VERSION-1.el7.x86_64.rpm <LAPTOP>:~
+```
 
 To build RHEL Version:
 ```
@@ -65,7 +76,7 @@ cargo wix --nocapture
 - Draft a new release
 - name: "v$VERSION", tag_name: "v$VERSION"
 - check prerelease
-- upload the four tarballs and the windows installer
+- upload the four tarballs, the RPM and the windows installer
 - click publish
 - update the `latest-version` in https://github.com/volta-cli/www to $VERSION (without the leading 'v')
 
