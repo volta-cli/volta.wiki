@@ -24,7 +24,7 @@ mv target/release/volta-$VERSION-macos.tar.gz ~/
 
 On linux host:
 
-To compile against the various versions of OpenSSL, you will need to download, build from source, and install into a custom folder both a 1.0.1 and a 1.1.0 version of OpenSSL (we use the lower patch version so that we won't wind up depending on a feature that was added in a later update). You will also need access to a machine that has RHEL or CentOS installed to build against their specific, weird version of OpenSSL.
+To compile against the various versions of OpenSSL, you will need to download, build from source, and install into a custom folder both a 1.0.1 and a 1.1.0 version of OpenSSL (we use the lower patch version so that we won't wind up depending on a feature that was added in a later update). You will also need the binaries from RHEL / CentOS `openssl-libs` and `openssl-devel` packages (specifically the `include` and `lib64` folders), at a fixed 1.0.1* version.
 
 To build RPM:
 Ensure that the branch you are working in is named "v$VERSION"
