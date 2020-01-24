@@ -38,7 +38,7 @@ scp volta-$VERSION-1.el7.x86_64.rpm <LAPTOP>:~
 To build RHEL Version:
 ```
 git pull
-./dev/unix/release.sh
+OPENSSL_DIR=/path/to/rhel/openssl/files ./dev/unix/release.sh
 cd target/release
 scp volta-$VERSION-linux-openssl-rhel.tar.gz <LAPTOP>:~
 ```
