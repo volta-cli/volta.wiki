@@ -1,12 +1,9 @@
 # Release notes
 
-Update ./RELEASES.md with a new entry. Add a bullet item for every user-facing PR that has been merged since the last release.
-
-Update ./Cargo.toml to have the new version in the `version` field.
-
-Commit this change with a commit message "v$version" where $version is the new version.
-
-Push and make sure CI passes.
+- Update ./RELEASES.md with a new entry. Add a bullet item for every user-facing PR that has been merged since the last release.
+- Update ./Cargo.toml to have the new version in the `version` field.
+- Commit this change with a commit message "v$version" where $version is the new version.
+- Push and make sure CI passes.
 
 # Publish
 
