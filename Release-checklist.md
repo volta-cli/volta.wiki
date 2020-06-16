@@ -7,7 +7,7 @@
 
 # Build
 
-- Once the release notes are merged into master, update your local copy
+- Once the release notes are merged into `main`, update your local copy
 - Create a new tag, in the form v$VERSION: `git tag v0.8.0`
 - Push the new tag to the main repo: `git push upstream v0.8.0`
 - The CI process should build and create a draft release named `v$VERSION`
