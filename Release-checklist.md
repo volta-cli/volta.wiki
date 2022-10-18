@@ -1,3 +1,7 @@
+# Prerequisites
+
+- If the release includes any changes to the included files, make sure that https://github.com/volta-cli/action is updated to support those changes (including on older versions!) **before** publishing the new release.
+
 # Release notes
 
 - Update ./RELEASES.md with a new entry. Add a bullet item for every user-facing PR that has been merged since the last release.
