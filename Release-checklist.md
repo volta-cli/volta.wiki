@@ -24,6 +24,6 @@
 
 # Smoke test
 
-- `curl -sSLf https://get.volta.sh | bash`
+- `curl https://get.volta.sh | bash`
 - open new terminal
 - `volta version` should report the new `$VERSION`
