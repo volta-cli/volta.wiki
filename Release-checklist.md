@@ -21,7 +21,16 @@
 - Update the draft release, adding the release notes to the description.
 - Click Publish
 - Update `latest-version` in https://github.com/volta-cli/www to $VERSION (without the leading 'v')
-- Publish to Winget (need to have [`wingetcreate`](https://github.com/microsoft/winget-create) installed):
+
+# Publish to Winget
+- Ensure you have [`wingetcreate`](https://github.com/microsoft/winget-create) installed
+- Run an interactive update: `wingetcreate update Volta.Volta -v <version> --interactive`
+- When prompted, provide the URLs for the x64 and ARM installer
+- When asked if you want to edit your manifests, choose `yes`
+    - Open the "Installer" manifest
+    - Choose to edit the `ReleaseDateTime` and provide the release date value in YYYY-MM-DD format
+    - Select 'Save and Exit' then 'Done'
+- When asked if you want to submit a PR with the update, choose 'yes'
 
 ```
 wingetcreate update Volta.Volta -v <version> --interactive
