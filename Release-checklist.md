@@ -24,7 +24,7 @@
 - Publish to Winget (need to have [`wingetcreate`](https://github.com/microsoft/winget-create) installed):
 
 ```
-wingetcreate update Volta.Volta -v <version> --release-date "2024-08-08" --urls "<url of x64 installer>" "<url of ARM installer>" --interactive
+wingetcreate update Volta.Volta -v <version> --urls "<url of x64 installer>" "<url of ARM installer>" --interactive
 ```
 
 # Smoke test
