@@ -21,6 +21,11 @@
 - Update the draft release, adding the release notes to the description.
 - Click Publish
 - Update `latest-version` in https://github.com/volta-cli/www to $VERSION (without the leading 'v')
+- Publish to Winget (need to have [`wingetcreate`](https://github.com/microsoft/winget-create) installed):
+
+```
+wingetcreate update Volta.Volta -v <version> --release-date "2024-08-08" --urls "<url of x64 installer>" "<url of ARM installer>" --interactive
+```
 
 # Smoke test
 
