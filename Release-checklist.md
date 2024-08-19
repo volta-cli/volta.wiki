@@ -32,10 +32,6 @@
     - Select 'Save and Exit' then 'Done'
 - When asked if you want to submit a PR with the update, choose 'yes'
 
-```
-wingetcreate update Volta.Volta -v <version> --interactive
-```
-
 # Smoke test
 
 - `curl https://get.volta.sh | bash`
